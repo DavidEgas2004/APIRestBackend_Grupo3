@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 # APIRestBackend_Grupo3
 Proyecto del Segundo Bimestre sobre una API Rest Backend Multitecnologia (TypeScript + NestJS) de E-Commerce considerando el ejemplo usando SpringBoot para comparar soluciones equivalentes en varios stacks de desarrollo, manteniendo las mismas reglas de negocio, la misma estructura funcional.
 =======
@@ -205,11 +205,3 @@ docker compose down -v     # detener y borrar los datos (reinicia la BD)
 npm run start:dev          # correr en modo watch
 npm run build              # compilar a dist/
 ```
-
-## 9. Pendiente para completar la entrega de la tarea (no técnico)
-
-- [ ] Repositorio Git con historial real del equipo.
-- [ ] Colección de Postman/Insomnia exportada (.json) para adjuntar como entregable.
-- [ ] Video corto de ejecución local.
-- [ ] Preparar la sustentación: arquitectura, modelos, seguridad, validaciones, manejo de errores.
->>>>>>> afaa304 (:tada: Estructura del proyecto usando TS + NestJS, base dle proyecto)
