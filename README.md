@@ -1,13 +1,12 @@
 # APIRestBackend_Grupo3
 
-# Proyecto del Segundo Bimestre sobre una API Rest Backend Multitecnologia (TypeScript + NestJS) de E-Commerce considerando el ejemplo usando SpringBoot para comparar soluciones equivalentes en varios stacks de desarrollo, manteniendo las mismas reglas de negocio, la misma estructura funcional.
+### Proyecto del Segundo Bimestre sobre una API Rest Backend Multitecnologia (TypeScript + NestJS) de E-Commerce considerando el ejemplo usando SpringBoot para comparar soluciones equivalentes en varios stacks de desarrollo, manteniendo las mismas reglas de negocio, la misma estructura funcional.
 
 # API REST E-commerce — Grupo 3 (TypeScript + NestJS)
 
-Equivalente funcional del laboratorio Spring Boot (E-commerce: User, Product,
-Receipt, ReceiptItem), implementado en \*\*NestJS + TypeORM + PostgreSQL + JWT
-
-- Swagger\*\*, tal como exige la tarea integradora para el Grupo 3.
+Equivalente funcional del laboratorio Spring Boot (E-commerce)
+implementado en:
+\*\*NestJS + TypeORM + PostgreSQL + JWT Swagger\*\*.
 
 ## 1. Arquitectura del proyecto
 
@@ -121,8 +120,8 @@ src/
 
 ## 5. Diferencia clave frente al laboratorio Spring Boot: JWT + Guards
 
-El laboratorio de referencia no emite token en el login. Este grupo exige
-JWT + Guards, así que se añadió:
+El laboratorio de referencia no emite token en el login.
+Este grupo exige JWT + Guards, así que se añadió:
 
 - `POST /api/users/login` devuelve `{ accessToken, user }`.
 - Los endpoints de escritura (`POST/PUT/DELETE`) de `products` y **todos**
