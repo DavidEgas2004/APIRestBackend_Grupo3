@@ -1,12 +1,13 @@
-
 # APIRestBackend_Grupo3
-Proyecto del Segundo Bimestre sobre una API Rest Backend Multitecnologia (TypeScript + NestJS) de E-Commerce considerando el ejemplo usando SpringBoot para comparar soluciones equivalentes en varios stacks de desarrollo, manteniendo las mismas reglas de negocio, la misma estructura funcional.
-=======
+
+# Proyecto del Segundo Bimestre sobre una API Rest Backend Multitecnologia (TypeScript + NestJS) de E-Commerce considerando el ejemplo usando SpringBoot para comparar soluciones equivalentes en varios stacks de desarrollo, manteniendo las mismas reglas de negocio, la misma estructura funcional.
+
 # API REST E-commerce — Grupo 3 (TypeScript + NestJS)
 
 Equivalente funcional del laboratorio Spring Boot (E-commerce: User, Product,
-Receipt, ReceiptItem), implementado en **NestJS + TypeORM + PostgreSQL + JWT
-+ Swagger**, tal como exige la tarea integradora para el Grupo 3.
+Receipt, ReceiptItem), implementado en \*\*NestJS + TypeORM + PostgreSQL + JWT
+
+- Swagger\*\*, tal como exige la tarea integradora para el Grupo 3.
 
 ## 1. Arquitectura del proyecto
 
@@ -56,32 +57,45 @@ src/
 1. **Descomprime el proyecto** y ábrelo como carpeta en VS Code (`File > Open Folder`).
 
 2. **Levanta PostgreSQL con Docker**:
+
    ```bash
    docker compose up -d
    ```
+
    Esto crea el contenedor `ecommerce_postgres_g3` con la base `ecommerce_g3`
    en el puerto `5432` (usuario `postgres`, password `root`).
 
 3. **Copia el archivo de variables de entorno**:
+
    ```bash
    cp .env.example .env
    ```
+
    Si vas a usar el proyecto en equipo, cambia `JWT_SECRET` por un valor propio.
+   Cuando es la priemra vez que se levanta los servicios.
 
 4. **Instala las dependencias**:
+
    ```bash
    npm install
    ```
 
+   Cuando es la priemra vez que se levanta los servicios.
+
 5. **Instala el CLI de Nest globalmente (opcional pero recomendado)**:
+
    ```bash
    npm i -g @nestjs/cli
    ```
 
+   Cuando es la priemra vez que se levanta los servicios.
+
 6. **Ejecuta el proyecto en modo desarrollo**:
+
    ```bash
    npm run start:dev
    ```
+
    Con `synchronize: true` en `app.module.ts`, TypeORM crea las tablas
    automáticamente la primera vez que arranca (equivalente a
    `spring.jpa.hibernate.ddl-auto=update`). **Esto es solo para desarrollo**;
@@ -89,7 +103,7 @@ src/
 
 7. **Verifica que todo esté arriba**:
    - API: http://localhost:8000
-   - Swagger: http://localhost:8000/swagger-ui
+   - Swagger: http://localhost:8000/swagger
 
 ## 4. Reglas de negocio replicadas (igual que el laboratorio Spring Boot)
 
@@ -121,29 +135,25 @@ JWT + Guards, así que se añadió:
   productos (`GET /api/products`, `GET /api/products/{id}`) quedan públicos,
   igual que en un catálogo real de e-commerce.
 
-Si tu profesor pide que **todo** quede protegido sin excepciones, es un
-cambio de una línea: agregar `@UseGuards(JwtAuthGuard)` a nivel de
-controlador en `ProductsController` también sobre los `@Get`.
-
 ## 6. Endpoints disponibles
 
-| Entidad  | Método | Ruta                          | Protegido |
-|----------|--------|-------------------------------|-----------|
-| Users    | POST   | /api/users/register           | No |
-| Users    | POST   | /api/users/login               | No |
-| Users    | GET    | /api/users/{id}                | Sí |
-| Users    | PUT    | /api/users/{id}                | Sí |
-| Users    | DELETE | /api/users/{id}                | Sí |
-| Products | POST   | /api/products                  | Sí |
-| Products | GET    | /api/products                  | No |
-| Products | GET    | /api/products/{id}             | No |
-| Products | PUT    | /api/products/{id}             | Sí |
-| Products | DELETE | /api/products/{id}             | Sí |
-| Receipts | POST   | /api/receipts                  | Sí |
-| Receipts | GET    | /api/receipts                  | Sí |
-| Receipts | GET    | /api/receipts/{id}              | Sí |
-| Receipts | GET    | /api/receipts/user/{userId}     | Sí |
-| Receipts | DELETE | /api/receipts/{id}              | Sí |
+| Entidad  | Método | Ruta                        | Protegido |
+| -------- | ------ | --------------------------- | --------- |
+| Users    | POST   | /api/users/register         | No        |
+| Users    | POST   | /api/users/login            | No        |
+| Users    | GET    | /api/users/{id}             | Sí        |
+| Users    | PUT    | /api/users/{id}             | Sí        |
+| Users    | DELETE | /api/users/{id}             | Sí        |
+| Products | POST   | /api/products               | Sí        |
+| Products | GET    | /api/products               | No        |
+| Products | GET    | /api/products/{id}          | No        |
+| Products | PUT    | /api/products/{id}          | Sí        |
+| Products | DELETE | /api/products/{id}          | Sí        |
+| Receipts | POST   | /api/receipts               | Sí        |
+| Receipts | GET    | /api/receipts               | Sí        |
+| Receipts | GET    | /api/receipts/{id}          | Sí        |
+| Receipts | GET    | /api/receipts/user/{userId} | Sí        |
+| Receipts | DELETE | /api/receipts/{id}          | Sí        |
 
 ## 7. Prueba rápida (Postman / REST Client)
 
@@ -152,13 +162,14 @@ controlador en `ProductsController` también sobre los `@Get`.
 POST http://localhost:8000/api/users/register
 Content-Type: application/json
 
+Lo intentamos con un usuario ya creado para ejemplo
 {
-  "firstName": "Jaime",
-  "lastName": "Sayago",
-  "email": "jaime@epn.edu.ec",
-  "password": "123456",
+  "firstName": "David",
+  "lastName": "Egas",
+  "email": "nachoegas@egmail.com",
+  "password": "contraseña_segura",
   "address": "Quito",
-  "phoneNumber": "0999999999"
+  "phoneNumber": "0998382616"
 }
 
 ### 2. Login (guarda el accessToken de la respuesta)
@@ -166,8 +177,8 @@ POST http://localhost:8000/api/users/login
 Content-Type: application/json
 
 {
-  "email": "jaime@epn.edu.ec",
-  "password": "123456"
+  "email": "nachoegas@egmail.com",
+  "password": "contraseña_segura"
 }
 
 ### 3. Crear producto (requiere Authorization: Bearer <token>)
@@ -202,6 +213,7 @@ Authorization: Bearer {{accessToken}}
 docker compose up -d       # levantar PostgreSQL
 docker compose down        # detener PostgreSQL
 docker compose down -v     # detener y borrar los datos (reinicia la BD)
+docker compose stop        # detener la base de datos sin borrar los datos
 npm run start:dev          # correr en modo watch
 npm run build              # compilar a dist/
 ```
