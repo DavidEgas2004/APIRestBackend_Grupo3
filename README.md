@@ -216,3 +216,5 @@ docker compose stop        # detener la base de datos sin borrar los datos
 npm run start:dev          # correr en modo watch
 npm run build              # compilar a dist/
 ```
+## 9. Video de la ejecucion del proyecto:
+https://epnecuador-my.sharepoint.com/:v:/g/personal/david_egas_epn_edu_ec/IQBIdGa91QNuRq-rTardqcafAVjvOXy8rAC_tm-9up7IcOs?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=bIdEhQ 
