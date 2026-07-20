@@ -1,5 +1,6 @@
 import 'reflect-metadata';
 import { NestFactory, Reflector } from '@nestjs/core';
+import { ConfigService } from '@nestjs/config';
 import { ClassSerializerInterceptor, ValidationPipe } from '@nestjs/common';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { AppModule } from './app.module';
@@ -33,12 +34,19 @@ async function bootstrap() {
     .setTitle('API REST E-commerce - Grupo 3')
     .setDescription('NestJS + TypeORM + PostgreSQL + JWT ')
     .setVersion('1.0.0')
-    .addBearerAuth() //Activa el autorize 
+    .addBearerAuth(
+      {
+        type: 'http',
+        scheme: 'bearer',
+        bearerFormat: 'JWT',
+      }
+    )
     .build();
   const document = SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('swagger', app, document);
 
-  const port = process.env.PORT ?? 8000;
+  const configService = app.get(ConfigService);
+  const port = configService.get<number>('PORT') ?? 8000;
   await app.listen(port);
   // eslint-disable-next-line no-console
   console.log(`API corriendo en http://localhost:${port}`);
